@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Com amor, Rennan Barbosa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --papel:        #F7F2E9;
+      --papel-escuro: #EDE5D4;
+      --tinta:        #2E1F0F;
+      --tinta-suave:  #5C4033;
+      --dourado:      #B8924A;
+      --rosa-antigo:  #C0707A;
+      --borda:        #D6C9B0;
+      --sombra:       rgba(46, 31, 15, 0.12);
+
+      --fonte-titulo: 'Dancing Script', cursive;
+      --fonte-corpo:  'Playfair Display', Georgia, serif;
+      --fonte-detalhe:'IM Fell English', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #D9CFC0;
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          transparent 0px, transparent 18px,
+          rgba(0,0,0,0.015) 18px, rgba(0,0,0,0.015) 19px
+        );
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 3rem 1rem 6rem;
+      font-family: var(--fonte-corpo);
+      color: var(--tinta);
+    }
+
+    .carta {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--papel);
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px, transparent 27px,
+          rgba(180, 160, 120, 0.18) 27px, rgba(180, 160, 120, 0.18) 28px
+        ),
+        repeating-linear-gradient(
+          47deg,
+          transparent 0px, transparent 60px,
+          rgba(200, 180, 140, 0.06) 60px, rgba(200, 180, 140, 0.06) 61px
+        );
+      border-radius: 2px;
+      box-shadow:
+        0 2px 4px var(--sombra),
+        0 8px 24px rgba(46, 31, 15, 0.18),
+        0 20px 60px rgba(46, 31, 15, 0.14),
+        inset 0 0 0 1px rgba(180, 155, 100, 0.25);
+      padding: 4rem 3.5rem 5rem;
+      position: relative;
+      transform: rotate(-0.3deg);
+    }
+
+    .carta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(180,140,80,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(160,120,60,0.10) 0%, transparent 45%),
+        radial-gradient(ellipse at 100% 0%, rgba(200,170,100,0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .carta::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 3.5rem;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 4rem, rgba(192, 112, 122, 0.3) 4rem, rgba(192, 112, 122, 0.3) calc(100% - 4rem), transparent 100%);
+      pointer-events: none;
+    }
+
+    .header-carta {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--borda);
+      position: relative;
+    }
+
+    .data-carta {
+      font-family: var(--fonte-detalhe);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--tinta-suave);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .titulo-principal {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 700;
+      color: var(--tinta);
+      line-height: 1.15;
+      text-shadow: 1px 2px 0 rgba(180, 140, 80, 0.2);
+    }
+
+    .subtitulo {
+      font-family: var(--fonte-detalhe);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--rosa-antigo);
+      margin-top: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .ornamento {
+      display: block;
+      text-align: center;
+      color: var(--dourado);
+      font-size: 1.1rem;
+      letter-spacing: 0.6em;
+      margin: 2rem 0;
+      opacity: 0.7;
+    }
+
+    .saudacao {
+      font-family: var(--fonte-titulo);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--tinta);
+      margin-bottom: 1.5rem;
+    }
+
+    .paragrafo {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--tinta);
+      text-align: justify;
+      hyphens: auto;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .paragrafo em {
+      font-style: italic;
+      color: var(--rosa-antigo);
+    }
+
+    .paragrafo strong {
+      font-weight: 500;
+      color: var(--tinta);
+    }
+
+    .destaque {
+      font-family: var(--fonte-titulo);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--rosa-antigo);
+      text-align: center;
+      margin: 2.5rem 0;
+      line-height: 1.5;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--borda);
+      border-bottom: 1px solid var(--borda);
+      position: relative;
+    }
+
+    .destaque::before, .destaque::after {
+      content: '❧';
+      color: var(--dourado);
+      font-size: 1rem;
+      position: absolute;
+      opacity: 0.6;
+    }
+
+    .destaque::before { top: -0.65rem; left: 50%; transform: translateX(-50%); background: var(--papel); padding: 0 0.5rem; }
+    .destaque::after  { bottom: -0.65rem; left: 50%; transform: translateX(-50%); background: var(--papel); padding: 0 0.5rem; }
+
+
+
+    .assinatura-area {
+      margin-top: 3.5rem;
+      text-align: right;
+      position: relative;
+    }
+
+    .assinatura-texto {
+      font-family: var(--fonte-titulo);
+      font-size: 1.25rem;
+      color: var(--tinta-suave);
+      margin-bottom: 0.3rem;
+    }
+
+    .assinatura-nome {
+      font-family: var(--fonte-titulo);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--tinta);
+      line-height: 1;
+    }
+
+    .carimbo {
+      position: absolute;
+      left: 0;
+      bottom: -0.5rem;
+      width: 80px;
+      height: 80px;
+      opacity: 0;
+      transform: scale(0.6) rotate(-15deg);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .carimbo.visivel {
+      opacity: 1;
+      transform: scale(1) rotate(-8deg);
+    }
+
+    .carimbo svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 4px rgba(180, 40, 40, 0.3));
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.75s ease,
+        transform 0.75s ease;
+    }
+
+    .fade-in.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+    .divisor {
+      text-align: center;
+      margin: 2.5rem 0;
+      color: var(--dourado);
+      font-size: 1.2rem;
+      letter-spacing: 0.8em;
+      opacity: 0.5;
+    }
+
+    .ps {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--borda);
+    }
+
+    .ps-label {
+      font-family: var(--fonte-titulo);
+      font-size: 1rem;
+      color: var(--rosa-antigo);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.5rem 4rem; }
+
+      .carta {
+        padding: 2.5rem 1.5rem 3.5rem;
+        transform: none;
+      }
+
+      .carta::after { left: 1.5rem; }
+
+
+
+      .carimbo { width: 60px; height: 60px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .carimbo {
+        transition: none;
+      }
+      .fade-in { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<article class="carta">
+  <header class="header-carta fade-in">
+    <p class="data-carta">12 de junho de 2026 · Dia dos Namorados</p>
+
+    <h1 class="titulo-principal">Com amor,<br>Rennan Barbosa</h1>
+
+    <p class="subtitulo">uma carta para você guardar para sempre</p>
+  </header>
+
+  <span class="ornamento fade-in">✦ ✦ ✦</span>
+
+  <main>
+
+    <p class="saudacao fade-in">
+      Minha Wanda,
+    </p>
+
+    <p class="paragrafo fade-in">
+      Tem coisas que a gente aprende com o tempo, e uma delas é que
+      algumas pessoas chegam na nossa vida para mostrar como é
+      ser amado de verdade. ninguém esperava que a pessoa que me chamava de "cunha"
+      no 8° ano, seria a mesma pessoa em que me mostraria o significado de <em>se sentir amado.</em>
+    </p>
+
+    <p class="paragrafo fade-in">
+      Eu poderia listar mil qualidades suas, mas prefiro te contar
+      sobre <strong>aquela dia</strong> — quando eu fiz a coroa e a varinha <em>(pra nós tirarmos uma foto)</em>
+      já que você aceitou ser minha Wanda <p/>
+      Nesse dia, eu soube.
+    </p>
+
+    <blockquote class="destaque fade-in">
+      "Do teu lado, até o simples, se torna especial."
+    </blockquote>
+
+    <p class="paragrafo fade-in">
+      Tenho saudades de te ver todos os dias no colégio
+      te abraçar por trás <em>(e você achar que sou carinhoso "demais")</em> mas mesmo com saudades, amo nossas quintas, amo quando a gente se vê e tem tanta coisa pra conversar que a gente nem sabe por onde começar. E eu sei que isso é só o começo de tudo que a gente ainda vai viver, de tudo que a gente ainda vai construir juntos. Mal posso esperar pra ver onde a gente vai chegar, mas sei que enquanto for com você, vai ser incrível.
+    </p>
+
+    <p class="paragrafo fade-in">
+      Nunca fui bom em dizer essas coisas na hora certa.
+      Sempre pareço estar procurando a palavra exata quando você
+      já está olhando pra mim esperando. Então aqui está,
+      escrito, pra você poder voltar sempre que quiser:
+      <em>eu te amo de um jeito que me surpreende toda vez.</em>
+    </p>
+
+    <p class="paragrafo fade-in">
+      Feliz Dia dos Namorados, meu amor.
+      Obrigado por existir no mesmo tempo que eu.
+    </p>
+
+    <div class="divisor fade-in">— ✦ —</div>
+
+    <div class="ps fade-in">
+    </div>
+
+  </main>
+
+  <footer class="assinatura-area fade-in">
+    <p class="assinatura-texto">Com todo o meu amor,</p>
+    <p class="assinatura-nome">Rennan Barbosa</p>
+
+    <div class="carimbo" id="carimbo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" fill="#9B2335" opacity="0.92"/>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#7A1A28" stroke-width="2"/>
+        <ellipse cx="38" cy="35" rx="10" ry="6" fill="#C03050" opacity="0.35" transform="rotate(-20 38 35)"/>
+        <path d="M50 68 C50 68 28 54 28 40 C28 33 33 28 40 28 C44 28 48 31 50 34 C52 31 56 28 60 28 C67 28 72 33 72 40 C72 54 50 68 50 68Z"
+              fill="#F5E6E8" opacity="0.88"/>
+        <path d="M50 68 C50 68 28 54 28 40 C28 33 33 28 40 28 C44 28 48 31 50 34 C52 31 56 28 60 28 C67 28 72 33 72 40 C72 54 50 68 50 68Z"
+              fill="none" stroke="#C8A0A8" stroke-width="1.5" opacity="0.6"/>
+        <path id="arco-texto" d="M 50,50 m -30,0 a 30,30 0 1,1 60,0" fill="none"/>
+        <text font-family="Georgia, serif" font-size="7" fill="#F5E6E8" opacity="0.7" letter-spacing="1.5">
+          <textPath href="#arco-texto">❧  COM  AMOR  ❧  RENNAN  ❧</textPath>
+        </text>
+      </svg>
+    </div>
+  </footer>
+
+</article>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visivel');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+  const carimboBserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            document.getElementById('carimbo').classList.add('visivel');
+          }, 400);
+          carimboBserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  const rodape = document.querySelector('.assinatura-area');
+  if (rodape) carimboBserver.observe(rodape);
+</script>
+
+</body>
+</html>
